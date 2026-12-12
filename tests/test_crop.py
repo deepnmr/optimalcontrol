@@ -3,8 +3,18 @@
 import numpy as np
 import numpy.testing as npt
 
-from optimalcontrol.crop import crop_eta, crop_kc0_limit, crop_robustness_sweep
+from optimalcontrol.crop import crop_eta, crop_kc0_limit, crop_robustness_sweep, crop_zeta
 from optimalcontrol.rope import rope_g
+
+
+def test_crop_zeta_is_independent_of_frequency_scale() -> None:
+    for scale in (1e-200, 1e200):
+        zeta = crop_zeta(5 * scale, 3 * scale, 4 * scale)
+        npt.assert_allclose(zeta, 0.8, rtol=1e-14)
+
+
+def test_crop_zeta_large_finite_ratio() -> None:
+    npt.assert_allclose(crop_zeta(1.5e308, 0.8, 0.8), 1.3258252147247766e308, rtol=1e-14)
 
 
 def test_crop_kc0_limit_matches_rope_efficiency() -> None:

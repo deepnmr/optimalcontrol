@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Preserve `rope_g` under strong relaxation and avoid intermediate overflow
+  and underflow in `rope_V` and `crop_zeta` at extreme scales.
 - Start universal rotations about x or y from a symmetric construction
   instead of raw random phases: `SeedlessSpec.optimize` (and
   `design_grape_pulse` for three pairs forming such a rotation) first
