@@ -45,7 +45,8 @@ def rope_n(kI: float, J: float) -> float:
 def rope_g(n: float) -> float:
     """Return the unconstrained ROPE efficiency g(n) = sqrt(1 + n^2) - n."""
     _validate_nonnegative("n", n)
-    return math.sqrt(1.0 + n * n) - n
+    # Rationalize the difference and halve both terms before adding to avoid overflow.
+    return 0.5 / (0.5 * math.hypot(1.0, n) + 0.5 * n)
 
 
 def inept_efficiency(t: float, J_hz: float, k_hz: float) -> float:

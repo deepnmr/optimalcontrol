@@ -22,6 +22,11 @@ def test_rope_g_no_relaxation_limit() -> None:
     npt.assert_allclose(rope_g(n=0.0), 1.0, rtol=1e-8)
 
 
+@pytest.mark.parametrize("n", [1e8, 1e308])
+def test_rope_g_strong_relaxation_limit(n: float) -> None:
+    npt.assert_allclose(n * rope_g(n), 0.5, rtol=1e-14)
+
+
 def test_inept_max_efficiency_no_relaxation_limit() -> None:
     npt.assert_allclose(inept_max_efficiency(n=0.0, J_hz=100.0), 1.0, rtol=1e-8)
 
