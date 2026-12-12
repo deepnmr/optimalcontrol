@@ -45,7 +45,17 @@ def crop_zeta(ka: float, kc: float, J_hz: float) -> float:
     if ka < kc:
         raise ValueError("ka must be greater than or equal to kc")
 
-    return math.sqrt((ka * ka - kc * kc) / (J_hz * J_hz + kc * kc))
+    if ka == kc:
+        return 0.0
+
+    # Factor before scaling to retain the small difference near the lossless limit.
+    relative_bandwidth = math.sqrt(((ka - kc) / ka) * (1.0 + kc / ka))
+    scale = max(J_hz, kc)
+    factor = relative_bandwidth / math.hypot(J_hz / scale, kc / scale)
+    # Apply the bounded factor first only when division could overflow.
+    if scale < 1.0 < ka:
+        return (ka * factor) / scale
+    return (ka / scale) * factor
 
 
 def crop_eta(ka: float, kc: float, J_hz: float) -> float:
