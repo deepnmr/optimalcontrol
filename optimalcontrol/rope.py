@@ -92,7 +92,7 @@ def rope_g_inphase(n: float) -> float:
 def rope_V(r1: float, r2: float, n: float) -> float:
     """Return the ROPE optimal return function V(r1, r2)."""
     g = rope_g(n)
-    return math.sqrt(g * g * r1 * r1 + r2 * r2)
+    return math.hypot(g * r1, r2)
 
 
 def rope_u_ratio(r1: float, r2: float, n: float) -> float:

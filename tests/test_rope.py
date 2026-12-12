@@ -35,6 +35,12 @@ def test_rope_gain_over_inept_no_relaxation_limit() -> None:
     npt.assert_allclose(rope_gain_over_inept(n=0.0, J_hz=100.0), 1.0, rtol=1e-8)
 
 
+@pytest.mark.parametrize("scale", [1e-200, 1e200])
+def test_rope_V_preserves_scale(scale: float) -> None:
+    value = rope_V(3 * scale, 4 * scale, n=0.0)
+    npt.assert_allclose(value, 5 * scale, rtol=1e-14, atol=0.0)
+
+
 def test_rope_V_unit_second_coordinate() -> None:
     npt.assert_allclose(rope_V(r1=0.0, r2=1.0, n=1.0), 1.0, rtol=1e-8)
 
